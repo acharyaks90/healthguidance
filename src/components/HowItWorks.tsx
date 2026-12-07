@@ -73,8 +73,10 @@ export function HowItWorks() {
 
       <style>{`
         .how-it-works {
-          padding: 60px 24px;
-          background: linear-gradient(135deg, rgba(0, 180, 160, 0.03) 0%, rgba(0, 180, 160, 0) 100%);
+          padding: 80px 24px;
+          background: linear-gradient(135deg, rgba(0, 180, 160, 0.05) 0%, rgba(0, 180, 160, 0) 100%);
+          border-top: 1px solid rgba(0, 180, 160, 0.1);
+          border-bottom: 1px solid rgba(0, 180, 160, 0.1);
         }
 
         .section-container {
@@ -97,10 +99,11 @@ export function HowItWorks() {
         }
 
         .section-header h2 {
-          font-size: 32px;
-          font-weight: 600;
+          font-size: 36px;
+          font-weight: 700;
           margin: 0;
           color: var(--black);
+          letter-spacing: -0.5px;
         }
 
         .steps-grid {
@@ -135,39 +138,42 @@ export function HowItWorks() {
 
         .step-card {
           background: white;
-          padding: 32px 24px;
-          border-radius: 12px;
-          border: 1px solid #e8e8e8;
+          padding: 36px 28px;
+          border-radius: 14px;
+          border: 2px solid #f0f0f0;
           position: relative;
           transition: all 0.3s ease;
         }
 
         .step-card:hover {
           border-color: var(--teal);
-          box-shadow: 0 8px 24px rgba(0, 180, 160, 0.1);
+          box-shadow: 0 12px 32px rgba(0, 180, 160, 0.12);
+          transform: translateY(-2px);
         }
 
         .step-number {
           position: absolute;
-          top: -16px;
-          left: 24px;
-          width: 32px;
-          height: 32px;
-          background: var(--teal);
+          top: -18px;
+          left: 28px;
+          width: 40px;
+          height: 40px;
+          background: linear-gradient(135deg, var(--teal), #0aa896);
           color: white;
           border-radius: 50%;
           display: flex;
           align-items: center;
           justify-content: center;
-          font-weight: 600;
-          font-size: 16px;
+          font-weight: 700;
+          font-size: 18px;
+          box-shadow: 0 4px 12px rgba(0, 180, 160, 0.3);
         }
 
         .step-card h3 {
-          font-size: 20px;
-          font-weight: 600;
-          margin: 16px 0 12px 0;
+          font-size: 22px;
+          font-weight: 700;
+          margin: 18px 0 14px 0;
           color: var(--black);
+          letter-spacing: -0.3px;
         }
 
         .step-card p {
@@ -190,10 +196,10 @@ export function HowItWorks() {
           display: grid;
           grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
           gap: 24px;
-          padding: 32px;
-          background: white;
-          border-radius: 12px;
-          border: 1px solid #e8e8e8;
+          padding: 40px 32px;
+          background: linear-gradient(135deg, rgba(0, 180, 160, 0.03) 0%, rgba(0, 180, 160, 0) 100%);
+          border-radius: 14px;
+          border: 2px solid #f0f0f0;
         }
 
         .feature {
@@ -205,22 +211,25 @@ export function HowItWorks() {
         .feature svg {
           color: var(--teal);
           flex-shrink: 0;
-          margin-top: 2px;
+          margin-top: 3px;
+          width: 22px;
+          height: 22px;
         }
 
         .feature strong {
           display: block;
-          font-size: 15px;
-          font-weight: 600;
+          font-size: 16px;
+          font-weight: 700;
           color: var(--black);
-          margin-bottom: 4px;
+          margin-bottom: 6px;
+          letter-spacing: -0.2px;
         }
 
         .feature p {
           font-size: 14px;
           color: #666;
           margin: 0;
-          line-height: 1.5;
+          line-height: 1.6;
         }
       `}</style>
     </section>
