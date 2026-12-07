@@ -15,7 +15,7 @@ const experts: Expert[] = [
     id: "1",
     name: "Dr. Rachel Mitchell",
     initials: "RM",
-    specialty: "General Practice",
+    specialty: "General Practice - MD",
     qualifications: "MBBS, RACGP",
     experience: "15+ years",
     bio: "Primary care with expertise in holistic health assessment",
@@ -24,58 +24,75 @@ const experts: Expert[] = [
     id: "2",
     name: "Dr. Amelia Singh",
     initials: "AS",
-    specialty: "Mental Health",
+    specialty: "Mental Health - Psychiatrist",
     qualifications: "MBBS, FRANZCP",
     experience: "12+ years",
     bio: "Clinical psychiatrist specializing in anxiety and stress-related conditions",
   },
   {
     id: "3",
-    name: "Dr. Nora Kumar",
-    initials: "NK",
-    specialty: "Lifestyle Medicine",
-    qualifications: "BSc, RCEP",
+    name: "Priya Sharma",
+    initials: "PS",
+    specialty: "Yoga & Movement - Instructor",
+    qualifications: "RYT-500, Certified Yoga Therapist",
     experience: "10+ years",
-    bio: "Exercise physiologist and lifestyle medicine specialist",
+    bio: "Yoga therapist specializing in therapeutic sequences for health conditions",
   },
   {
     id: "4",
-    name: "Dr. James Peterson",
-    initials: "JP",
-    specialty: "Cardiology",
-    qualifications: "MBBS, FACC",
-    experience: "18+ years",
-    bio: "Cardiologist with focus on preventive care and risk assessment",
+    name: "Vaidya Deepak Nair",
+    initials: "DN",
+    specialty: "Ayurveda - Practitioner",
+    qualifications: "B.A.M.S, Registered Ayurvedic Practitioner",
+    experience: "14+ years",
+    bio: "Ayurvedic health expert specializing in preventive wellness and dosha balancing",
   },
   {
     id: "5",
+    name: "Dr. James Peterson",
+    initials: "JP",
+    specialty: "Fitness & Strength - Coach",
+    qualifications: "NASM-CPT, Fitness Specialist",
+    experience: "12+ years",
+    bio: "Certified fitness coach specializing in strength training and conditioning",
+  },
+  {
+    id: "6",
+    name: "Dr. Homayun Tablets",
+    initials: "HT",
+    specialty: "Homeopathy - Practitioner",
+    qualifications: "B.H.M.S, Registered Homeopath",
+    experience: "13+ years",
+    bio: "Homeopathic health expert specializing in chronic disease management",
+  },
+  {
+    id: "7",
     name: "Dr. Lisa Wong",
     initials: "LW",
-    specialty: "Nutrition",
+    specialty: "Nutrition - Dietitian",
     qualifications: "BSc Nutrition, APD",
     experience: "14+ years",
     bio: "Accredited practicing dietitian specializing in evidence-based nutrition",
   },
   {
-    id: "6",
-    name: "Dr. Michael O'Brien",
+    id: "8",
+    name: "Michael O'Brien",
     initials: "MB",
-    specialty: "Sleep Medicine",
-    qualifications: "MBBS, FCCP",
-    experience: "16+ years",
-    bio: "Sleep specialist with expertise in sleep disorders and circadian rhythms",
+    specialty: "Sleep & Wellness - Coach",
+    qualifications: "Sleep Coach Certification, Wellness Expert",
+    experience: "11+ years",
+    bio: "Sleep and wellness specialist with expertise in sleep hygiene and circadian rhythm management",
   },
 ]
 
 export function ExpertPanels() {
   return (
-    <section style={styles.section}>
+    <section id="expert-panel" style={styles.section}>
       <div style={styles.header}>
         <span style={styles.kicker}>Our Expert Panel</span>
-        <h2 style={styles.h2}>Meet our clinical advisors</h2>
+        <h2 style={styles.h2}>Diverse health experts, one goal</h2>
         <p style={styles.description}>
-          Our diverse panel of qualified healthcare professionals reviews and
-          validates all recommendations to ensure they meet clinical standards.
+          Our panel brings together doctors, yoga therapists, Ayurveda practitioners, homeopathy experts, fitness coaches, and nutritionists to provide comprehensive health guidance across all wellness approaches.
         </p>
       </div>
 

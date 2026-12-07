@@ -74,9 +74,9 @@ export default function ExpertsPage() {
         </a>
         <p>Health clarity, with care.</p>
         <div>
-          <a href="#">Privacy</a>
-          <a href="#">Medical disclaimer</a>
-          <a href="#">How it works</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/medical-disclaimer">Medical disclaimer</a>
+          <a href="/how-it-works">How it works</a>
         </div>
       </footer>
     </div>

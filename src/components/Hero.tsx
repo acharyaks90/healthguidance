@@ -31,13 +31,12 @@ export function Hero({
         <span className="online-dot" /> AI-powered health guidance, reviewed by doctors
       </div>
       <h1>
-        Understand your health concern.
+        Not sure which health expert to consult
         <br />
-        <em>Know when to see a doctor.</em>
+        <em>or what to do about your health?</em>
       </h1>
       <p className="hero-copy">
-        Describe what you're experiencing. Aroha will help you understand how
-        urgent it is, which provider might help, and what you can safely do today.
+        Describe what you're experiencing. Aroha connects you with the right health expert—whether a doctor, yoga trainer, Ayurveda practitioner, homeopathy expert, or fitness coach—and guides you on what to do today.
       </p>
 
       <div className="guide-card">
@@ -105,19 +104,11 @@ export function Hero({
           </a>
         </div>
 
-        {selected.length > 0 && (
-          <button className="primary-action" onClick={onSubmit}>
-            Get Your Health Clarity{" "}
-            <Icon name="arrow" size={17} />
-          </button>
-        )}
-
-        {selected.length === 0 && (
-          <button className="primary-action" onClick={onSubmit} style={{ opacity: 0.6, cursor: 'pointer' }}>
-            Start Your Guidance{" "}
-            <Icon name="arrow" size={17} />
-          </button>
-        )}
+        {/* Main CTA Button - Always Visible */}
+        <button className="primary-action hero-cta" onClick={onSubmit}>
+          Get Health Guidance{" "}
+          <Icon name="arrow" size={17} />
+        </button>
       </div>
       <p className="safety-line">
         <strong>If this feels life-threatening,</strong> call your local
@@ -176,6 +167,14 @@ export function Hero({
           font-size: 18px;
           font-weight: 300;
           color: var(--teal);
+        }
+
+        .hero-cta {
+          margin-top: 24px !important;
+          font-size: 16px !important;
+          padding: 14px 32px !important;
+          font-weight: 600 !important;
+          min-width: 100% !important;
         }
 
         @media (max-width: 768px) {

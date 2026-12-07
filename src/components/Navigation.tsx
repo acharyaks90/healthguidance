@@ -23,15 +23,9 @@ export function Navigation({ onChatOpen }: NavigationProps) {
         <a href="#assessment">
           <Icon name="sparkle" size={17} /> Health guide
         </a>
-        <a href="#experts">
+        <a href="#expert-panel">
           <Icon name="user" size={17} /> Find experts
         </a>
-        <a href="#wellness">
-          <Icon name="leaf" size={17} /> Wellness
-        </a>
-        <button onClick={onChatOpen}>
-          <Icon name="message" size={17} /> AI assistant
-        </button>
       </nav>
       <div className="top-actions">
         <button className="help-button" onClick={onChatOpen}>
