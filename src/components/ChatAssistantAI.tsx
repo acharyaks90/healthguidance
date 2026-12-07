@@ -3,7 +3,8 @@
 import { useState, useRef, useEffect } from 'react'
 import { Icon } from './Icon'
 import { getAIClient, type ChatMessage } from '@/lib/aiClient'
-import { extractHealthInfo } from '@/lib/nlp'
+import { extractHealthInfo, generateFollowUp, assessmentProgress } from '@/lib/nlp'
+import { COHORT_OPTIONS, CARE_OPTIONS, MOVEMENT_OPTIONS } from '@/lib/constants'
 
 export type ChatAnswers = {
   cohort: string
@@ -66,7 +67,6 @@ export function ChatAssistantAI({
   const handleSendMessage = async () => {
     if (!input.trim() || loading) return
 
-    // Add user message to chat
     const userMessage: ChatMessage = {
       role: 'user',
       content: input,
@@ -80,25 +80,53 @@ export function ChatAssistantAI({
     try {
       // Extract health info from user input
       const info = extractHealthInfo(input)
-      setExtractedInfo((prev) => ({
-        ...prev,
-        symptoms: [...new Set([...prev.symptoms, ...info.symptoms])],
-        care: [...new Set([...prev.care, ...info.carePreferences])],
-        movement: [...new Set([...prev.movement, ...info.movementPreferences])],
-        worry: info.worryLevel ?? prev.worry,
-        cohort: info.cohort ?? prev.cohort,
-      }))
 
-      // Get AI response
-      const aiClient = aiClientRef.current
-      const response = await aiClient.sendMessage(input)
+      // Update extracted info with new data
+      setExtractedInfo((prev) => {
+        const updated = {
+          symptoms: [...new Set([...prev.symptoms, ...info.symptoms])],
+          care: [...new Set([...prev.care, ...info.carePreferences])],
+          movement: [...new Set([...prev.movement, ...info.movementPreferences])],
+          worry: info.worryLevel ?? prev.worry,
+          cohort: info.cohort ?? prev.cohort,
+        }
+        return updated
+      })
 
-      const assistantMessage: ChatMessage = {
-        role: 'assistant',
-        content: response,
+      // Check if there are missing required fields
+      const updatedSymptoms = [...new Set([...extractedInfo.symptoms, ...info.symptoms])]
+      const updatedCare = [...new Set([...extractedInfo.care, ...info.carePreferences])]
+      const updatedMovement = [...new Set([...extractedInfo.movement, ...info.movementPreferences])]
+      const updatedWorry = info.worryLevel ?? extractedInfo.worry
+      const updatedCohort = info.cohort ?? extractedInfo.cohort
+
+      const progress = assessmentProgress({
+        symptoms: updatedSymptoms,
+        carePreferences: updatedCare,
+        movementPreferences: updatedMovement,
+        worryLevel: updatedWorry,
+        cohort: updatedCohort,
+        missingFields: info.missingFields,
+      })
+
+      // If there are missing fields, ask the follow-up question
+      if (progress.nextQuestion) {
+        const assistantMessage: ChatMessage = {
+          role: 'assistant',
+          content: progress.nextQuestion,
+        }
+        setMessages((prev) => [...prev, assistantMessage])
+      } else {
+        // All fields are filled, get AI response
+        const aiClient = aiClientRef.current
+        const response = await aiClient.sendMessage(input)
+
+        const assistantMessage: ChatMessage = {
+          role: 'assistant',
+          content: response,
+        }
+        setMessages((prev) => [...prev, assistantMessage])
       }
-
-      setMessages((prev) => [...prev, assistantMessage])
     } catch (err) {
       const errorMessage =
         err instanceof Error ? err.message : 'Failed to get response'
@@ -222,16 +250,33 @@ export function ChatAssistantAI({
           <div ref={messagesEndRef} />
         </div>
 
-        {/* Extracted Info Display */}
+        {/* Extracted Info Display & Confirmation */}
         {(extractedInfo.symptoms.length > 0 ||
           extractedInfo.care.length > 0 ||
-          extractedInfo.movement.length > 0) && (
+          extractedInfo.movement.length > 0 ||
+          extractedInfo.cohort !== '23–35') && (
           <div className="chat-info-summary">
+            {extractedInfo.cohort && extractedInfo.cohort !== '23–35' && (
+              <div>
+                <small>Age group:</small>
+                <div style={{ fontSize: '12px', color: 'var(--teal)' }}>
+                  {extractedInfo.cohort}
+                </div>
+              </div>
+            )}
             {extractedInfo.symptoms.length > 0 && (
               <div>
-                <small>Symptoms mentioned:</small>
+                <small>Symptoms:</small>
                 <div style={{ fontSize: '12px', color: 'var(--teal)' }}>
                   {extractedInfo.symptoms.join(', ')}
+                </div>
+              </div>
+            )}
+            {extractedInfo.worry > 0 && (
+              <div>
+                <small>Concern level:</small>
+                <div style={{ fontSize: '12px', color: 'var(--teal)' }}>
+                  {extractedInfo.worry}/5
                 </div>
               </div>
             )}
@@ -240,6 +285,14 @@ export function ChatAssistantAI({
                 <small>Care preferences:</small>
                 <div style={{ fontSize: '12px', color: 'var(--teal)' }}>
                   {extractedInfo.care.join(', ')}
+                </div>
+              </div>
+            )}
+            {extractedInfo.movement.length > 0 && (
+              <div>
+                <small>Movement interests:</small>
+                <div style={{ fontSize: '12px', color: 'var(--teal)' }}>
+                  {extractedInfo.movement.join(', ')}
                 </div>
               </div>
             )}
@@ -284,15 +337,54 @@ export function ChatAssistantAI({
             </button>
           </div>
 
-          {/* Complete Button (after extracting info) */}
-          {extractedInfo.symptoms.length > 0 && onComplete && (
-            <button
-              className="chat-primary"
-              onClick={handleComplete}
-              style={{ width: '100%' }}
+          {/* Complete Button - Shows only when all required fields are filled */}
+          {extractedInfo.symptoms.length > 0 &&
+            extractedInfo.cohort &&
+            extractedInfo.worry > 0 &&
+            onComplete && (
+              <div>
+                {extractedInfo.care.length === 0 || extractedInfo.movement.length === 0 ? (
+                  <p style={{ fontSize: '12px', color: '#666', textAlign: 'center', marginBottom: '8px' }}>
+                    ✓ Core info captured
+                  </p>
+                ) : (
+                  <p style={{ fontSize: '12px', color: '#666', textAlign: 'center', marginBottom: '8px' }}>
+                    ✓ All set!
+                  </p>
+                )}
+                <button
+                  className="chat-primary"
+                  onClick={handleComplete}
+                  style={{ width: '100%' }}
+                >
+                  Create my guidance <Icon name="arrow" size={16} />
+                </button>
+              </div>
+            )}
+
+          {/* Progress indicator */}
+          {(extractedInfo.symptoms.length > 0 ||
+            extractedInfo.cohort ||
+            extractedInfo.worry > 0) && (
+            <div
+              style={{
+                fontSize: '11px',
+                color: '#999',
+                textAlign: 'center',
+                marginTop: '8px',
+              }}
             >
-              Create my guidance <Icon name="arrow" size={16} />
-            </button>
+              {!extractedInfo.cohort && "Need: Age group"}
+              {extractedInfo.cohort && !extractedInfo.symptoms.length && "Need: Symptoms"}
+              {extractedInfo.cohort && extractedInfo.symptoms.length > 0 && extractedInfo.worry === 0 && "Need: Concern level"}
+              {extractedInfo.cohort && extractedInfo.symptoms.length > 0 && extractedInfo.worry > 0 && extractedInfo.care.length === 0 && "Optional: Care preferences"}
+              {extractedInfo.cohort &&
+                extractedInfo.symptoms.length > 0 &&
+                extractedInfo.worry > 0 &&
+                extractedInfo.care.length > 0 &&
+                extractedInfo.movement.length === 0 &&
+                "Optional: Movement interests"}
+            </div>
           )}
         </div>
       </aside>

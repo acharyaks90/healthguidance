@@ -1,46 +1,11 @@
 import { CSSProperties } from "react"
 import { Icon } from "./Icon"
-
-const cohorts = [
-  { age: "23–35", life: "Early career & independence" },
-  { age: "36–45", life: "Family & career peak" },
-  { age: "45–60+", life: "Active health maintenance" },
-]
-
-const extendedSymptoms = [
-  "Hair fall",
-  "Eyesight changes",
-  "Back pain",
-  "Fatigue",
-  "Poor sleep",
-  "Stress",
-  "Gut health",
-  "Mood swings",
-  "Thyroid",
-  "Blood pressure",
-]
-
-const careOptions = [
-  "General physician",
-  "Medical specialist",
-  "Mental health",
-  "Ayurveda / traditional",
-  "Nutrition support",
-  "Physiotherapy",
-  "Lifestyle coaching",
-  "Help me decide",
-]
-
-const movementOptions = [
-  "Yoga",
-  "Gym",
-  "Walking",
-  "Swimming",
-  "Cycling",
-  "Pilates",
-  "High intensity",
-  "Not sure yet",
-]
+import {
+  COHORT_OPTIONS,
+  SYMPTOM_OPTIONS,
+  CARE_OPTIONS,
+  MOVEMENT_OPTIONS,
+} from "@/lib/constants"
 
 interface AssessmentProps {
   assessmentStep: number
@@ -100,7 +65,7 @@ export function Assessment({
           <div className="intake-group">
             <label>Your life stage</label>
             <div className="cohort-grid">
-              {cohorts.map((item) => (
+              {COHORT_OPTIONS.map((item) => (
                 <button
                   key={item.age}
                   className={cohort === item.age ? "selected" : ""}
@@ -136,7 +101,7 @@ export function Assessment({
               <small>{selected.length} selected</small>
             </div>
             <div className="studio-chips">
-              {extendedSymptoms.map((symptom) => (
+              {SYMPTOM_OPTIONS.map((symptom) => (
                 <button
                   key={symptom}
                   className={selected.includes(symptom) ? "selected" : ""}
@@ -187,7 +152,7 @@ export function Assessment({
               <small>{carePreferences.length}/3 selected</small>
             </div>
             <div className="choice-grid">
-              {careOptions.map((option) => (
+              {CARE_OPTIONS.map((option) => (
                 <button
                   key={option}
                   className={carePreferences.includes(option) ? "selected" : ""}
@@ -211,7 +176,7 @@ export function Assessment({
               <small>{movementPreferences.length}/3 selected</small>
             </div>
             <div className="choice-grid">
-              {movementOptions.map((option) => (
+              {MOVEMENT_OPTIONS.map((option) => (
                 <button
                   key={option}
                   className={

@@ -3,8 +3,10 @@
 import { useState, useMemo } from "react"
 import { Navigation } from "@/components/Navigation"
 import { Hero } from "@/components/Hero"
+import { HowItWorks } from "@/components/HowItWorks"
 import { AssessmentSection } from "@/components/AssessmentSection"
 import { ConcernsExplorer } from "@/components/ConcernsExplorer"
+import { ExpertPanels } from "@/components/ExpertPanels"
 import { TrustSection } from "@/components/TrustSection"
 import { ChatAssistantAI, type ChatAnswers } from "@/components/ChatAssistantAI"
 import { Icon } from "@/components/Icon"
@@ -126,6 +128,8 @@ export default function Home() {
           onSubmit={handleAssessment}
         />
 
+        <HowItWorks />
+
         <AssessmentSection
           started={started}
           submitted={submitted}
@@ -157,6 +161,8 @@ export default function Home() {
         />
 
         <ConcernsExplorer onExploreConcern={exploreConcern} />
+
+        <ExpertPanels />
 
         <TrustSection />
       </main>

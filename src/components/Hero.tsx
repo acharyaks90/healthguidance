@@ -1,13 +1,8 @@
 import { Icon } from "./Icon"
+import { SYMPTOM_OPTIONS } from "@/lib/constants"
 
-const symptoms = [
-  "Headache",
-  "Back pain",
-  "Feeling anxious",
-  "Poor sleep",
-  "Low energy",
-  "Digestive issues",
-]
+// Use first 6 symptoms from the full assessment list
+const symptoms = SYMPTOM_OPTIONS.slice(0, 6)
 
 interface HeroProps {
   query: string
@@ -33,16 +28,16 @@ export function Hero({
   return (
     <section className="hero">
       <div className="eyebrow">
-        <span className="online-dot" /> Thoughtful health guidance, any time
+        <span className="online-dot" /> AI-powered health guidance, reviewed by doctors
       </div>
       <h1>
-        Not sure what to do next?
+        Understand your health concern.
         <br />
-        <em>Let's figure it out together.</em>
+        <em>Know when to see a doctor.</em>
       </h1>
       <p className="hero-copy">
-        Share what you're experiencing. We'll help you understand how urgent it
-        may be, who to speak with, and what you can safely do next.
+        Describe what you're experiencing. Aroha will help you understand how
+        urgent it is, which provider might help, and what you can safely do today.
       </p>
 
       <div className="guide-card">
