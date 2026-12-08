@@ -4,6 +4,7 @@ import { useState, useMemo } from "react"
 import { Navigation } from "@/components/Navigation"
 import { Hero } from "@/components/Hero"
 import { HowItWorks } from "@/components/HowItWorks"
+import { LifestyleTracking } from "@/components/LifestyleTracking"
 import { AssessmentSection } from "@/components/AssessmentSection"
 import { ConcernsExplorer } from "@/components/ConcernsExplorer"
 import { ExpertPanels } from "@/components/ExpertPanels"
@@ -129,6 +130,8 @@ export default function Home() {
         />
 
         <HowItWorks />
+
+        <LifestyleTracking />
 
         <AssessmentSection
           started={started}
